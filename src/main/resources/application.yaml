@@ -1,3 +1,33 @@
 spring:
   application:
     name: flowsentry
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/flowsentry_db}
+    username: ${SPRING_DATASOURCE_USERNAME:flowsentry_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:change_this_password}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+app:
+  security:
+    admin:
+      username: ${APP_ADMIN_USERNAME}
+      password: ${APP_ADMIN_PASSWORD}
+
+    api-key:
+      secret: ${APP_API_KEY_SECRET}
